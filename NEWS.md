@@ -1,4 +1,4 @@
-# rENM 0.2.0.9000
+# rENM 0.2.0
 - `rENM()` defaults to `ai = NULL`. The AI step is experimental, needs
   an API key and is billed per run, so a bare `rENM("CODE")` no longer
   calls a provider; it writes the plain coversheet instead. Claude stays
