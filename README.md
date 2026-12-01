@@ -84,7 +84,7 @@ library(rENM)
 rENM("CASP")
 ```
 
-The function accepts any four-letter bird banding code. Two arguments matter most. `seed` fixes the run's random draws (default 42), so a rerun on the same machine and package versions gives identical results apart from timestamps. `ai` names the provider that writes the report's opening narrative: `"claude"` (default), `"chatgpt"`, or `NULL` for a plain coversheet with no generated text. See `?rENM`. The project directory is resolved automatically via `rENM.core::rENM_project_dir()`, which reads from the `rENM.project_dir` option or the `RENM_PROJECT_DIR` environment variable.
+The function accepts any four-letter bird banding code. Two arguments matter most. `seed` fixes the run's random draws (default 42), so a rerun on the same machine and package versions gives identical results apart from timestamps. `ai` names the provider that writes the report's opening narrative: `NULL` (default) for a plain coversheet with no generated text, or `"claude"` or `"chatgpt"` to call a provider. The AI step is experimental, needs an API key, and is billed per run, so it is off unless asked for. Claude is the recommended choice when a narrative is wanted. See `?rENM`. The project directory is resolved automatically via `rENM.core::rENM_project_dir()`, which reads from the `rENM.project_dir` option or the `RENM_PROJECT_DIR` environment variable.
 
 ## Pipeline stages
 

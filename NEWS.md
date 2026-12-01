@@ -1,4 +1,13 @@
 # rENM 0.2.0.9000
+- `rENM()` defaults to `ai = NULL`. The AI step is experimental, needs
+  an API key and is billed per run, so a bare `rENM("CODE")` no longer
+  calls a provider; it writes the plain coversheet instead. Claude stays
+  the recommended provider when a narrative is wanted, and is selected
+  with `ai = "claude"`. Measured on one CASP run, identical inputs:
+  Claude on claude-opus-5-5 $1.11 to $2.42 over three calls, 155 to 218
+  seconds; ChatGPT on gpt-5.1 $0.09 to $0.11, about 56 seconds. Both
+  passed every narrative check. The documented cost range was $1.20 to
+  $1.90 and is corrected to the measured figures.
 - The coversheet is rendered with `render_ai_docx(narrative = FALSE)`, so
   runs with `ai = NULL` no longer log false prose-fault warnings.
 - `rENM()` now sets the extent before thinning and clips occurrence

@@ -4,7 +4,7 @@
 \alias{rENM}
 \title{Run the end-to-end rENM pipeline for a single bird species}
 \usage{
-rENM(alpha_code, seed = 42, ai = "claude")
+rENM(alpha_code, seed = 42, ai = NULL)
 }
 \arguments{
 \item{alpha_code}{Character scalar. The four-letter bird banding code
@@ -40,16 +40,22 @@ the centroid regressions are reproducible even when \code{seed} is
 \code{NULL}.}
 
 \item{ai}{Character scalar, one of \code{"claude"}, \code{"chatgpt"}, or
-\code{NULL}. Default \code{"claude"}, since 2 October 2026; it was
-\code{"chatgpt"} before. In a side-by-side test on the same CASP run,
-both providers passed every check, but Claude's narrative was better
-written and more specific. On \code{claude-opus-5-5} a Claude narrative
-has cost $1.20 to $1.90, depending on how many steps the model takes,
-against about $0.11 for ChatGPT.
+\code{NULL}. Default \code{NULL}, since 1 December 2026; it was
+\code{"claude"} from 2 October 2026 and \code{"chatgpt"} before that.
+The AI step is experimental, requires an API key, and is billed per
+run, so a bare \code{rENM("CODE")} does not call a provider.
+
+Claude is the recommended choice when a narrative is wanted. In
+side-by-side tests on the same CASP run both providers passed every
+check, and Claude's narrative was better written and more specific.
+Measured on identical inputs, a Claude narrative on
+\code{claude-opus-5-5} cost $1.11 to $2.42 and took 155 to 218
+seconds, varying with how many steps the model takes. ChatGPT on
+\code{gpt-5.1} cost $0.09 to $0.11 and took about 56 seconds.
 
 Selects which provider writes the narrative interpretation page:
 \code{"chatgpt"} calls \code{rENM.ai::submit_to_chatgpt()},
-\code{"claude"} calls \code{rENM.ai::submit_to_claude()}. Passing
+\code{"claude"} calls \code{rENM.ai::submit_to_claude()}.
 \code{NULL} skips the AI call entirely; the report then carries only
 the computed scientific results, with a plain coversheet in place of
 the narrative page (\code{rENM.ai::assemble_coversheet()}: species
@@ -150,7 +156,7 @@ elapsed time are recorded even if the pipeline terminates early, and
 \dontrun{
 rENM("CASP")
 rENM("CASP", ai = "claude")
-rENM("CASP", ai = NULL)
+rENM("CASP", ai = "chatgpt")
 }
 
 }
