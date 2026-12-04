@@ -1,6 +1,6 @@
 # rENM
 
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.20785160.svg)](https://doi.org/10.5281/zenodo.20785160)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.20785159.svg)](https://doi.org/10.5281/zenodo.20785159)
 
 **Orchestration package for the rENM Framework**
 
@@ -67,13 +67,13 @@ Install all Framework packages from GitHub, then install `rENM`:
 ``` r
 # install.packages("remotes")
 
-remotes::install_github("rENM-Framework/rENM.core")
-remotes::install_github("rENM-Framework/rENM.data")
-remotes::install_github("rENM-Framework/rENM.model")
-remotes::install_github("rENM-Framework/rENM.analysis")
-remotes::install_github("rENM-Framework/rENM.ai")
-remotes::install_github("rENM-Framework/rENM.reports")
-remotes::install_github("rENM-Framework/rENM")
+remotes::install_github("rENM-Framework/rENM.core@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.data@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.model@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.analysis@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.ai@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.reports@v0.2.0")
+remotes::install_github("rENM-Framework/rENM@v0.2.0")
 ```
 
 ## Usage
